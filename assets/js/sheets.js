@@ -1,4 +1,4 @@
-const SHEETS_URL = 'https://script.google.com/macros/s/AKfycbwiUmm48qknCQfeR8Nt4AOBPuXEOwijP0HXA9k3Zk0jmW1nDGxF1X8HukLQuPspq75b/exec'; // ← ganti URL /exec Anda
+const SHEETS_URL = 'https://script.google.com/macros/s/AKfycbxrLEEm0uh15Qbp8kPsJ3DKrycg9bFzxTEmL5_pCZLXbB8qkxD8b1VQ59WKZ0rOfSVt/exec'; // ← ganti URL /exec Anda
 const SHEETS_KEY = 'sigap2026';                     // ← samakan dengan API_KEY
 const SHEETS_DEBUG = true;
 
