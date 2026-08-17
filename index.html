@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIGAP PENDIDIKAN-SD BADUNG - Beranda</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#16283f;--navy2:#0f1e30;--gold:#f5b301;--gold2:#d99a01;--text:#e8eef7;}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Plus Jakarta Sans',Segoe UI,sans-serif;}
+html{scroll-behavior:smooth;}
+body{background:var(--navy2);color:var(--text);overflow-x:hidden;}
+a{text-decoration:none;color:inherit;}
+
+/* NAVBAR */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:14px 5%;background:rgba(15,30,48,.85);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.08);}
+.brand{display:flex;gap:12px;align-items:center;}
+.brand .logo{width:44px;height:44px;background:var(--gold);border-radius:10px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(245,179,1,.35);}
+.brand h1{font-size:17px;font-weight:800;letter-spacing:.3px;}
+.brand p{font-size:11px;opacity:.75;font-weight:400;}
+.nav-links{display:flex;gap:26px;align-items:center;font-size:14px;font-weight:600;}
+.nav-links a:hover{color:var(--gold);}
+.nav-links .login-btn{border:1.5px solid var(--gold);color:var(--gold);padding:8px 22px;border-radius:999px;transition:.2s;}
+.nav-links .login-btn:hover{background:var(--gold);color:var(--navy);}
+@media(max-width:760px){.nav-links a:not(.login-btn){display:none;}}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;padding:110px 20px 70px;background:radial-gradient(1000px 500px at 70% -10%,rgba(245,179,1,.12),transparent),linear-gradient(160deg,#1a2b4a 0%,#0f1e30 70%);}
+.hero .bubble{position:absolute;border-radius:50%;filter:blur(60px);opacity:.25;}
+.b1{width:340px;height:340px;background:var(--gold);top:-80px;right:-60px;}
+.b2{width:280px;height:280px;background:#2e5c9e;bottom:-60px;left:-60px;}
+.cap{width:96px;height:96px;filter:drop-shadow(0 8px 24px rgba(245,179,1,.45));animation:float 4s ease-in-out infinite;}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.hero h2{font-size:clamp(2.1rem,6vw,4.3rem);font-weight:800;letter-spacing:1px;margin:26px 0 14px;text-shadow:0 6px 30px rgba(0,0,0,.4);}
+.hero h2 span{color:var(--gold);}
+.hero .sub{font-size:clamp(.95rem,2vw,1.25rem);opacity:.85;max-width:700px;}
+.hero .tag{margin-top:14px;font-style:italic;color:var(--gold);font-size:clamp(.9rem,1.6vw,1.05rem);}
+.hero .cta-row{margin-top:38px;display:flex;gap:14px;flex-wrap:wrap;justify-content:center;}
+.cta{background:var(--gold);color:var(--navy);font-weight:800;padding:15px 40px;border-radius:999px;font-size:15px;box-shadow:0 10px 30px rgba(245,179,1,.35);transition:.25s;}
+.cta:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(245,179,1,.5);}
+.ghost{border:1.5px solid rgba(255,255,255,.35);padding:15px 34px;border-radius:999px;font-weight:600;font-size:15px;transition:.25s;}
+.ghost:hover{border-color:var(--gold);color:var(--gold);}
+.scroll-hint{position:absolute;bottom:26px;font-size:22px;opacity:.6;animation:float 2.5s infinite;}
+
+/* SECTION GENERICS */
+section{padding:80px 6%;}
+.sec-title{text-align:center;margin-bottom:14px;font-size:clamp(1.5rem,3vw,2.2rem);font-weight:800;}
+.sec-title span{color:var(--gold);}
+.sec-sub{text-align:center;opacity:.7;margin-bottom:48px;font-size:14px;}
+
+/* STATS */
+.stats{background:linear-gradient(135deg,#1a2b4a,#16283f);border-top:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.06);}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:26px;max-width:1000px;margin:0 auto;}
+.stat{text-align:center;padding:26px 10px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);}
+.stat .num{font-size:42px;font-weight:800;color:var(--gold);}
+.stat .lbl{font-size:13px;opacity:.8;margin-top:6px;}
+
+/* FEATURES */
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px;max-width:1100px;margin:0 auto;}
+.feat{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:28px;transition:.3s;}
+.feat:hover{transform:translateY(-6px);border-color:rgba(245,179,1,.5);box-shadow:0 16px 40px rgba(0,0,0,.35);}
+.feat .ic{width:52px;height:52px;border-radius:12px;background:rgba(245,179,1,.15);display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:16px;}
+.feat h3{font-size:16px;margin-bottom:8px;}
+.feat p{font-size:13px;opacity:.72;line-height:1.6;}
+
+/* STEPS */
+.steps{background:#122036;}
+.step-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;max-width:1000px;margin:0 auto;}
+.step{text-align:center;padding:30px 20px;position:relative;}
+.step .n{width:52px;height:52px;margin:0 auto 16px;border-radius:50%;background:var(--gold);color:var(--navy);font-weight:800;font-size:20px;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(245,179,1,.35);}
+.step h3{font-size:15px;margin-bottom:8px;}
+.step p{font-size:13px;opacity:.72;}
+
+/* ROLES */
+.role-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;max-width:1000px;margin:0 auto;}
+.role{border-radius:18px;padding:30px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.04);text-align:center;transition:.3s;}
+.role:hover{border-color:rgba(245,179,1,.5);transform:translateY(-5px);}
+.role .em{font-size:38px;margin-bottom:12px;}
+.role h3{margin-bottom:8px;}
+.role p{font-size:13px;opacity:.72;line-height:1.6;}
+.role .pill{display:inline-block;margin-top:14px;background:rgba(245,179,1,.15);color:var(--gold);font-size:11px;font-weight:700;padding:5px 14px;border-radius:999px;}
+
+/* CTA */
+.cta-band{background:linear-gradient(135deg,rgba(245,179,1,.14),rgba(245,179,1,.05));border:1px solid rgba(245,179,1,.3);border-radius:24px;max-width:1000px;margin:0 auto;text-align:center;padding:56px 26px;}
+.cta-band h2{font-size:clamp(1.4rem,3vw,2rem);margin-bottom:10px;}
+.cta-band p{opacity:.75;font-size:14px;margin-bottom:28px;}
+
+/* FOOTER */
+footer{background:#0b1626;text-align:center;padding:34px 20px;font-size:13px;opacity:.85;border-top:1px solid rgba(255,255,255,.06);}
+footer b{color:var(--gold);}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(26px);transition:.7s ease;}
+.reveal.on{opacity:1;transform:none;}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="brand">
+    <div class="logo"><svg width="26" height="26" viewBox="0 0 64 64"><path d="M32 10 L62 23 L32 36 L2 23 Z" fill="#16283f"/><path d="M14 29 v11 c0 6 8 10 18 10 s18 -4 18 -10 V29 l-18 8 z" fill="#0f1e30"/><rect x="58" y="23" width="3" height="17" rx="1.5" fill="#16283f"/><circle cx="59.5" cy="43" r="3.5" fill="#16283f"/></svg></div>
+    <div><h1>SIGAP PENDIDIKAN-SD BADUNG</h1><p>Sistem Informasi Gerakan Perubahan Pendidikan Sekolah Dasar</p></div>
+  </div>
+  <div class="nav-links">
+    <a href="#beranda">Beranda</a><a href="#fitur">Fitur</a><a href="#alur">Alur</a><a href="#role">Role</a>
+    <a class="login-btn" href="app.html">Login</a>
+  </div>
+</nav>
+
+<header class="hero" id="beranda">
+  <div class="bubble b1"></div><div class="bubble b2"></div>
+  <svg class="cap" viewBox="0 0 64 64"><path d="M32 10 L62 23 L32 36 L2 23 Z" fill="#f5b301"/><path d="M14 29 v11 c0 6 8 10 18 10 s18 -4 18 -10 V29 l-18 8 z" fill="#d99a01"/><rect x="58" y="23" width="3" height="17" rx="1.5" fill="#f5b301"/><circle cx="59.5" cy="43" r="3.5" fill="#f5b301"/></svg>
+  <h2>SIGAP <span>PENDIDIKAN</span>-SD BADUNG</h2>
+  <p class="sub">Sistem Informasi Gerakan Perubahan Pendidikan Sekolah Dasar</p>
+  <p class="tag">"Guru Berkualitas, Pendidikan Berkualitas"</p>
+  <div class="cta-row">
+    <a class="cta" href="app.html">Masuk Sistem</a>
+    <a class="ghost" href="#fitur">Lihat Fitur</a>
+  </div>
+  <div class="scroll-hint">⌄</div>
+</header>
+
+<section class="stats" id="stats">
+  <div class="stats-grid">
+    <div class="stat reveal"><div class="num" id="st_sekolah">0</div><div class="lbl">Sekolah Dasar</div></div>
+    <div class="stat reveal"><div class="num" id="st_guru">0</div><div class="lbl">Data Guru</div></div>
+    <div class="stat reveal"><div class="num" id="st_kecamatan">0</div><div class="lbl">Kecamatan</div></div>
+    <div class="stat reveal"><div class="num" id="st_laporan">0</div><div class="lbl">Laporan Kekurangan</div></div>
+  </div>
+</section>
+
+<section id="fitur">
+  <h2 class="sec-title">Fitur <span>Utama</span></h2>
+  <p class="sec-sub">Semua yang dibutuhkan dinas, sekolah, dan pimpinan dalam satu aplikasi.</p>
+  <div class="feat-grid">
+    <div class="feat reveal"><div class="ic">🗂️</div><h3>Data Guru Terpadu</h3><p>Pendataan lengkap: NIP, mapel, status kepegawaian, pendidikan, masa kerja — sesuai format database dinas.</p></div>
+    <div class="feat reveal"><div class="ic">📋</div><h3>Analisis Kebutuhan</h3><p>Perhitungan otomatis kebutuhan guru per sekolah (rasio 1:20) dengan indikator keterpenuhan.</p></div>
+    <div class="feat reveal"><div class="ic">🔀</div><h3>Distribusi Guru</h3><p>Usulan redistribusi dari sekolah kelebihan ke sekolah kekurangan, lengkap dengan status persetujuan.</p></div>
+    <div class="feat reveal"><div class="ic">🖨️</div><h3>Export & Cetak</h3><p>Export ke Excel dan cetak laporan resmi sekali klik — siap untuk arsip dan pimpinan.</p></div>
+    <div class="feat reveal"><div class="ic">🔐</div><h3>Role-Based Access</h3><p>Menu berbeda untuk Administrator, Kepala Sekolah, dan Pimpinan — aman dan fokus sesuai tugas.</p></div>
+    <div class="feat reveal"><div class="ic">☁️</div><h3>Sinkron Spreadsheet</h3><p>Data tersimpan otomatis ke Google Spreadsheet; password user terenkripsi SHA-256.</p></div>
+  </div>
+</section>
+
+<section class="steps" id="alur">
+  <h2 class="sec-title">Alur <span>Penggunaan</span></h2>
+  <p class="sec-sub">Tiga langkah sederhana dari login sampai laporan.</p>
+  <div class="step-grid">
+    <div class="step reveal"><div class="n">1</div><h3>Login Sesuai Role</h3><p>Masuk dengan akun Anda — menu otomatis menyesuaikan hak akses.</p></div>
+    <div class="step reveal"><div class="n">2</div><h3>Kelola Data</h3><p>Catat sekolah, guru, laporan kekurangan, dan usulan distribusi.</p></div>
+    <div class="step reveal"><div class="n">3</div><h3>Analisis & Cetak</h3><p>Pantau peta sebaran, export Excel, atau cetak laporan pimpinan.</p></div>
+  </div>
+</section>
+
+<section id="role">
+  <h2 class="sec-title">Hak <span>Akses</span></h2>
+  <p class="sec-sub">Setiap peran melihat apa yang menjadi tanggung jawabnya.</p>
+  <div class="role-grid">
+    <div class="role reveal"><div class="em">🛡️</div><h3>Administrator</h3><p>Seluruh menu: data sekolah, guru, kebutuhan, laporan, distribusi, peta, dan manajemen user.</p><span class="pill">AKSES PENUH</span></div>
+    <div class="role reveal"><div class="em">🏫</div><h3>Kepala Sekolah</h3><p>Dashboard, data guru, kebutuhan, laporan kekurangan sekolahnya, dan peta sebaran.</p><span class="pill">INPUT & LAPOR</span></div>
+    <div class="role reveal"><div class="em">🏛️</div><h3>Pimpinan</h3><p>Dashboard pimpinan, rekap kecamatan, serta export & cetak laporan — tanpa mengubah data.</p><span class="pill">MONITORING & CETAK</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="cta-band reveal">
+    <h2>Siap mengelola data guru SD Kabupaten Badung?</h2>
+    <p>Masuk menggunakan akun dinas Anda untuk memulai.</p>
+    <a class="cta" href="app.html">Masuk Sistem</a>
+  </div>
+</section>
+
+<footer>
+  Dinas Pendidikan, Kepemudaan dan Olahraga Kabupaten Badung<br>
+  © 2026 <b>SIGAP PENDIDIKAN-SD BADUNG</b> — PELATIHAN KEPEMIMPINAN ADMINISTRATOR - SRI AYU AMEILIA ASMARA, ST.,MT.
+</footer>
+
+<script>
+/* ===== KONFIGURASI OPSIONAL (isi agar statistik live dari Spreadsheet) ===== */
+const SHEETS_URL = '';            // ← isi URL /exec bila ingin angka live
+const SHEETS_KEY = 'sigap2026';
+
+/* Animasi reveal saat scroll */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { threshold: .15 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* Counter animasi */
+function animateCount(el, target) {
+  let cur = 0; const step = Math.max(1, Math.round(target / 50));
+  const t = setInterval(() => { cur += step; if (cur >= target) { cur = target; clearInterval(t); } el.textContent = cur; }, 30);
+}
+let STATS = { sekolah: 20, guru: 25, kecamatan: 5, laporan: 8 }; // fallback
+let started = false;
+function runCounters() { Object.keys(STATS).forEach(k => animateCount(document.getElementById('st_' + k), STATS[k])); }
+new IntersectionObserver(es => { if (es[0].isIntersecting && !started) { started = true; runCounters(); } }, { threshold: .3 })
+  .observe(document.getElementById('stats'));
+
+/* Statistik live (opsional) */
+if (SHEETS_URL.includes('/exec')) {
+  fetch(SHEETS_URL + '?key=' + SHEETS_KEY + '&action=getData')
+    .then(r => r.json())
+    .then(d => { if (d.ok) { STATS = { sekolah: d.sekolah.length, guru: d.guru.length, kecamatan: d.kecamatan.length, laporan: d.laporan.length }; if (started) runCounters(); } })
+    .catch(() => {});
+}
+</script>
+</body>
+</html>
